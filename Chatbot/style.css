@@ -1,0 +1,400 @@
+.comparison-options-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    padding: 16px;
+    max-width: 100%;
+    margin: 20px 0;
+    opacity: 0;
+    visibility: hidden;
+    animation: fadeIn 0.3s ease forwards;
+}
+
+.comparison-option {
+    display: flex;
+    align-items: center;
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.3s ease forwards;
+}
+
+.comparison-option:hover {
+    transform: translateY(-4px);
+    background: rgba(30, 41, 59, 0.7);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.comparison-option:active {
+    transform: translateY(1px);
+}
+
+.comparison-option h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.2rem;
+    color: #fff;
+}
+
+.comparison-option p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+}
+
+.option-content {
+    flex: 1;
+}
+
+.option-icon {
+    margin-right: 20px;
+    font-size: 24px;
+    color: #e2b13c;
+}
+
+.comparison-option[data-compared="true"] {
+    opacity: 0.7;
+    pointer-events: none;
+    background: #283447;
+}
+
+.comparison-option[data-compared="true"]::after {
+    content: "✓";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    color: #10b981;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.comparison-option:hover .option-icon {
+    transform: scale(1.1);
+}
+
+.comparison-option:hover .option-title {
+    color: #10b981;
+}
+
+/* Animation for new options appearing */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.comparison-option {
+    animation: fadeInUp 0.3s ease forwards;
+    animation-delay: calc(var(--animation-order) * 0.1s);
+}
+
+/* Message styling for comparison chat */
+.bot-message .comparison-options-container {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .comparison-options-container {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .comparison-option {
+        padding: 16px 20px;
+    }
+
+    .option-icon {
+        margin-right: 16px;
+        font-size: 20px;
+    }
+
+    .comparison-option h3 {
+        font-size: 1.1rem;
+    }
+
+    .comparison-option p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Ensure buttons are visible in the new chat */
+.chat-container .comparison-options-container {
+    opacity: 1;
+    visibility: visible;
+    margin: 20px 0;
+}
+
+.comparison-container {
+    margin: 32px 0;
+    padding: 32px;
+    background: rgba(30, 41, 59, 0.5);
+    border-radius: 16px;
+}
+
+.comparison-container h2 {
+    color: #fff;
+    text-align: center;
+    margin-bottom: 32px;
+    font-size: 2rem;
+    font-weight: 600;
+    position: relative;
+    padding-bottom: 16px;
+}
+
+.comparison-container h2:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #60a5fa, #3b82f6);
+    border-radius: 2px;
+}
+
+.car-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 24px;
+}
+
+.car-card.comparison-card {
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 24px;
+}
+
+.car-card-header {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 24px 32px;
+    border-radius: 10px;
+    margin-bottom: 32px;
+}
+
+.car-card-header h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #fff;
+    text-align: center;
+}
+
+.car-card-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    padding: 0 16px;
+}
+
+.info-section {
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 32px;
+    height: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.info-section:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    background: rgba(30, 41, 59, 0.7);
+}
+
+.info-section h4 {
+    color: #fff;
+    font-size: 1.3rem;
+    margin: 0 0 32px 0;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.section-content {
+    color: rgba(255, 255, 255, 0.9);
+    padding: 0 8px;
+}
+
+.section-content p {
+    margin: 0 0 24px 0;
+    line-height: 1.8;
+    padding-left: 32px;
+    position: relative;
+    font-size: 1.05rem;
+    letter-spacing: 0.3px;
+}
+
+.section-content p:last-child {
+    margin-bottom: 0;
+}
+
+.section-content p::before {
+    content: "•";
+    position: absolute;
+    left: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 20px;
+}
+
+/* Special styling for sections */
+.info-section[data-section="individual-analysis"] .section-content {
+    padding-left: 32px;
+}
+
+.info-section[data-section="key-strengths"] .section-content {
+    padding-left: 32px;
+}
+
+.info-section[data-section="considerations"] .section-content {
+    padding-left: 32px;
+}
+
+.info-section[data-section="perfect-for"] .section-content {
+    padding-left: 32px;
+}
+
+/* Ensure text wrapping and spacing */
+.section-content p {
+    white-space: normal;
+    word-wrap: break-word;
+    max-width: 100%;
+    box-sizing: border-box;
+    display: block;
+}
+
+/* Add spacing between bullet points and text */
+.section-content p:before {
+    margin-right: 12px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    .car-card-content {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .info-section {
+        padding: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    .car-card.comparison-card {
+        padding: 16px;
+    }
+
+    .car-card-header {
+        padding: 20px;
+        margin-bottom: 24px;
+    }
+
+    .car-card-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0;
+    }
+
+    .info-section {
+        padding: 24px;
+    }
+
+    .info-section h4 {
+        margin-bottom: 24px;
+        font-size: 1.2rem;
+    }
+
+    .section-content p {
+        margin-bottom: 20px;
+        line-height: 1.7;
+        padding-left: 28px;
+        font-size: 1rem;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    to {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+.comparison-option.selected {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: rgba(59, 130, 246, 0.5);
+}
+
+.option-icon {
+    font-size: 24px;
+    margin-right: 16px;
+    min-width: 40px;
+    text-align: center;
+}
+
+.option-content h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.option-content p {
+    margin: 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+    .comparison-options-container {
+        grid-template-columns: 1fr;
+    }
+
+    .comparison-option {
+        padding: 16px 20px;
+    }
+
+    .option-content h3 {
+        font-size: 15px;
+    }
+
+    .option-content p {
+        font-size: 13px;
+    }
+}

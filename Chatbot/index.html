@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARSS - Your AI Car Concierge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="comparison-styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0f1d 0%, #1a2942 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+            font-family: 'Montserrat', sans-serif;
+            color: #f5f5f5;
+        }
+
+        .container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(201, 165, 92, 0.3);
+            position: relative;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            min-width: 250px;
+            background: linear-gradient(135deg, #0f1729 0%, #1c2b45 100%);
+            border-right: 1px solid rgba(201, 165, 92, 0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            z-index: 5;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(201, 165, 92, 0.3);
+        }
+
+        .new-chat-btn {
+            width: 100%;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #c9a55c 0%, #dfc179 100%);
+            border: none;
+            border-radius: 8px;
+            color: #0f1729;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .new-chat-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .chat-history {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .chat-history h3 {
+            color: #c9a55c;
+            font-size: 16px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .chat-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chat-item {
+            padding: 12px 15px;
+            background: rgba(201, 165, 92, 0.1);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            color: #f5f5f5;
+            font-size: 14px;
+        }
+
+        .chat-item:hover {
+            background: rgba(201, 165, 92, 0.2);
+        }
+
+        .chat-item.active {
+            background: rgba(201, 165, 92, 0.3);
+            border-left: 3px solid #c9a55c;
+        }
+
+        .chat-item svg {
+            width: 16px;
+            height: 16px;
+            opacity: 0.7;
+        }
+
+        /* Main Chat Area */
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #0f1729 0%, #1c2b45 100%);
+        }
+
+        .chat-container {
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            padding: 30px;
+            background-color: #0f1729;
+            scrollbar-width: thin;
+            scrollbar-color: #c9a55c #0f1729;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0zNiAxOGMwLTkuOTQtOC4wNi0xOC0xOC0xOHY2YzYuNjMgMCAxMiA1LjM3IDEyIDEyaC02YzAgMy4zMS0yLjY5IDYtNiA2djZjNi42MyAwIDEyLTUuMzcgMTItMTJoNnoiIGZpbGw9IiNjOWE1NWMiIGZpbGwtb3BhY2l0eT0iLjAzIi8+PC9nPjwvc3ZnPg==');
+            position: relative;
+        }
+
+        /* Add subtle luxury pattern overlay */
+        .chat-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDIwMCAyMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImRpYW1vbmQiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcGF0dGVyblRyYW5zZm9ybT0icm90YXRlKDQ1KSI+PHJlY3Qgd2lkdGg9IjIiIGhlaWdodD0iMiIgZmlsbD0iI2M5YTU1YyIgZmlsbC1vcGFjaXR5PSIwLjAzIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2RpYW1vbmQpIi8+PC9zdmc+');
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .chat-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-container::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.2);
+            border-radius: 3px;
+        }
+
+        .chat-container::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, rgba(201, 165, 92, 0.7), rgba(230, 201, 137, 0.7));
+            border-radius: 3px;
+            border: 1px solid rgba(201, 165, 92, 0.2);
+        }
+
+        /* Message styling */
+        .message {
+            max-width: 85%;
+            padding: 18px 25px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            line-height: 1.7;
+            word-wrap: break-word;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            animation: fadeIn 0.4s ease-out;
+            letter-spacing: 0.3px;
+        }
+
+        .bot-message {
+            background: linear-gradient(135deg, #1c2b45 0%, #253655 100%);
+            color: #f5f5f5;
+            align-self: flex-start;
+            width: auto;
+            border-radius: 8px;
+            padding: 18px 25px 18px 60px;
+            position: relative;
+            border: 1px solid rgba(201, 165, 92, 0.15);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .user-message {
+            background: linear-gradient(135deg, #253655 0%, #2c3e60 100%);
+            color: #f5f5f5;
+            align-self: flex-end;
+            width: auto;
+            border-radius: 8px;
+            padding: 18px 25px 18px 60px;
+            position: relative;
+            border: 1px solid rgba(201, 165, 92, 0.15);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .bot-message::before {
+            content: '🏎️';
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            background: linear-gradient(135deg, #c9a55c 0%, #e6c989 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 2px 2px rgba(0, 0, 0, 0.3));
+        }
+
+        .user-message::before {
+            content: '👤';
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            background: linear-gradient(135deg, #c9a55c 0%, #e6c989 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 2px 2px rgba(0, 0, 0, 0.3));
+        }
+
+        /* Ensure recommendations container doesn't inherit message styles */
+        .bot-message .recommendations-container {
+            margin: 20px 0 0 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100%;
+            background: none;
+            box-shadow: none;
+            border: none;
+        }
+
+        .bot-message .recommendations-container h3 {
+            margin-top: 0;
+        }
+
+        /* Mobile responsiveness for messages */
+        @media (max-width: 768px) {
+            .message {
+                max-width: 90%;
+                padding: 15px 20px;
+                margin-bottom: 20px;
+            }
+
+            .bot-message,
+            .user-message {
+                padding: 15px 20px 15px 50px;
+            }
+
+            .bot-message::before,
+            .user-message::before {
+                left: 15px;
+                font-size: 18px;
+            }
+        }
+
+        .input-area {
+            display: flex;
+            padding: 20px 25px;
+            background: linear-gradient(135deg, #0f1729 0%, #1c2b45 100%);
+            border-top: 1px solid rgba(201, 165, 92, 0.3);
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #user-input {
+            flex: 1;
+            padding: 16px 20px;
+            border: 1px solid rgba(201, 165, 92, 0.3);
+            border-radius: 8px;
+            outline: none;
+            background-color: rgba(30, 41, 59, 0.8);
+            color: #f5f5f5;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            letter-spacing: 0.5px;
+        }
+
+        #user-input::placeholder {
+            color: rgba(226, 232, 240, 0.5);
+        }
+
+        #user-input:focus {
+            border-color: rgba(201, 165, 92, 0.8);
+            box-shadow: 0 0 0 2px rgba(201, 165, 92, 0.2), 0 4px 12px rgba(201, 165, 92, 0.15);
+            background-color: rgba(30, 41, 59, 0.95);
+        }
+
+        #send-btn {
+            background: linear-gradient(135deg, #c9a55c 0%, #dfc179 100%);
+            color: #0f1729;
+            border: none;
+            border-radius: 8px;
+            width: 50px;
+            height: 50px;
+            margin-left: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(201, 165, 92, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #send-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        #send-btn:hover {
+            background: linear-gradient(135deg, #dfc179 0%, #e6c989 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(201, 165, 92, 0.2);
+        }
+
+        #send-btn:hover::before {
+            opacity: 1;
+        }
+
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            background: linear-gradient(135deg, #1c2b45 0%, #253655 100%);
+            padding: 14px 22px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(201, 165, 92, 0.2);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .typing-indicator::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(201, 165, 92, 0.05) 0%, rgba(230, 201, 137, 0.02) 100%);
+            pointer-events: none;
+        }
+
+        .typing-indicator span {
+            height: 8px;
+            width: 8px;
+            float: left;
+            margin: 0 2px;
+            background: linear-gradient(135deg, #c9a55c 0%, #e6c989 100%);
+            display: block;
+            border-radius: 50%;
+            opacity: 0.4;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .typing-indicator span:nth-of-type(1) {
+            animation: 1s blink infinite 0.3333s;
+        }
+
+        .typing-indicator span:nth-of-type(2) {
+            animation: 1s blink infinite 0.6666s;
+        }
+
+        .typing-indicator span:nth-of-type(3) {
+            animation: 1s blink infinite 0.9999s;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .logo-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(201, 165, 92, 0.5);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-badge i {
+            color: #c9a55c;
+            font-size: 22px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .luxury-header {
+            background: linear-gradient(135deg, #0f1729 0%, #1c2b45 100%);
+            padding: 20px 30px;
+            border-bottom: 1px solid rgba(201, 165, 92, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+
+        .luxury-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(201, 165, 92, 0) 0%, rgba(201, 165, 92, 0.5) 50%, rgba(201, 165, 92, 0) 100%);
+        }
+
+        .luxury-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 28px;
+            color: #f5f5f5;
+            margin: 0;
+            letter-spacing: 1.5px;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #f5f5f5 0%, #e6c989 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .luxury-header h1::before,
+        .luxury-header h1::after {
+            content: '';
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(201, 165, 92, 0) 0%, rgba(201, 165, 92, 1) 50%, rgba(201, 165, 92, 0) 100%);
+            width: 100px;
+            top: 50%;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .luxury-header h1::before {
+            right: 100%;
+            margin-right: 20px;
+        }
+
+        .luxury-header h1::after {
+            left: 100%;
+            margin-left: 20px;
+        }
+
+        /* Add decorative corner elements to the container */
+        .container::before,
+        .container::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border: 2px solid rgba(201, 165, 92, 0.4);
+            z-index: 5;
+        }
+
+        .container::before {
+            top: 15px;
+            left: 15px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .container::after {
+            bottom: 15px;
+            right: 15px;
+            border-left: none;
+            border-top: none;
+        }
+
+        /* Add a luxury car brand-inspired badge */
+        .luxury-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            background: radial-gradient(circle, rgba(201, 165, 92, 0.9) 0%, rgba(201, 165, 92, 0.7) 100%);
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+
+        .luxury-badge::before {
+            content: '★';
+            font-size: 30px;
+            color: #0f1729;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Enhanced animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -100% 0;
+            }
+
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        /* Add shimmer effect to luxury elements */
+        .luxury-header h1 {
+            background: linear-gradient(90deg, #f5f5f5 0%, #e6c989 50%, #f5f5f5 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s infinite linear;
+        }
+
+        /* Add menu toggle button styles */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: 100%;
+                height: 100vh;
+            }
+
+            .luxury-header h1 {
+                font-size: 22px;
+            }
+
+            .luxury-header h1::before,
+            .luxury-header h1::after {
+                width: 40px;
+                margin-right: 10px;
+                margin-left: 10px;
+            }
+
+            .message {
+                max-width: 95%;
+                padding: 16px 20px;
+            }
+
+            .bot-message,
+            .user-message {
+                padding-left: 60px;
+                padding-right: 20px;
+            }
+
+            .bot-message::before,
+            .user-message::before {
+                left: 15px;
+                font-size: 20px;
+            }
+
+            .container::before,
+            .container::after {
+                width: 30px;
+                height: 30px;
+            }
+
+            .luxury-badge {
+                width: 40px;
+                height: 40px;
+                top: 10px;
+                right: 10px;
+            }
+
+            .luxury-badge::before {
+                font-size: 20px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .sidebar {
+                position: fixed;
+                left: -250px;
+                top: 0;
+                bottom: 0;
+                transition: left 0.3s ease;
+                z-index: 1000;
+                width: 250px;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .main-content {
+                width: 100%;
+            }
+        }
+
+        /* Add option box styles */
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .option-box {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, rgba(201, 165, 92, 0.1) 0%, rgba(230, 201, 137, 0.1) 100%);
+            border: 1px solid rgba(201, 165, 92, 0.2);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-box:hover {
+            transform: translateX(5px);
+            background: linear-gradient(135deg, rgba(201, 165, 92, 0.2) 0%, rgba(230, 201, 137, 0.2) 100%);
+            border-color: rgba(201, 165, 92, 0.4);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .option-box.selected {
+            background: linear-gradient(135deg, rgba(201, 165, 92, 0.3) 0%, rgba(230, 201, 137, 0.3) 100%);
+            border-color: rgba(201, 165, 92, 0.6);
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .option-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(201, 165, 92, 0.1) 0%, rgba(230, 201, 137, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .option-box:hover::before {
+            opacity: 1;
+        }
+
+        .option-number {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #c9a55c 0%, #e6c989 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0f1729;
+            font-weight: 600;
+            margin-right: 15px;
+            font-size: 14px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .option-text {
+            color: #f5f5f5;
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .option-box.selected .option-number {
+            background: linear-gradient(135deg, #e6c989 0%, #f5d7a3 100%);
+            transform: scale(1.1);
+        }
+
+        .option-box.selected .option-text {
+            color: #e6c989;
+            font-weight: 600;
+        }
+
+        /* Add click animation */
+        @keyframes optionClick {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(0.98);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .option-box.clicked {
+            animation: optionClick 0.2s ease;
+        }
+
+        /* Car Recommendation Cards */
+        .recommendations-container {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            padding: 0 20px;
+        }
+
+        .recommendations-container h3 {
+            color: #e6c989;
+            margin: 15px 0 20px 0;
+            font-size: 1.4em;
+            font-weight: 600;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .car-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        .car-card {
+            background: linear-gradient(135deg, rgba(28, 43, 69, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%);
+            border: 1px solid rgba(230, 201, 137, 0.2);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(230, 201, 137, 0.4);
+        }
+
+        .car-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+            border-bottom: 1px solid rgba(230, 201, 137, 0.2);
+            margin: 0;
+            padding: 0;
+            display: block;
+            background: linear-gradient(135deg, rgba(28, 43, 69, 0.98) 0%, rgba(15, 23, 42, 0.98) 100%);
+        }
+
+        .car-image.loading::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg,
+                    rgba(28, 43, 69, 0.95) 0%,
+                    rgba(37, 54, 85, 0.95) 20%,
+                    rgba(28, 43, 69, 0.95) 40%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite linear;
+            z-index: 1;
+        }
+
+        .car-image.loading::after {
+            content: '🚗';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 32px;
+            z-index: 2;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        .car-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+            margin: 0;
+            padding: 0;
+            position: relative;
+            z-index: 3;
+        }
+
+        .car-card:hover .car-image img {
+            transform: scale(1.05);
+        }
+
+        .car-details {
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .car-details h4 {
+            color: #e6c989;
+            font-size: 1.5em;
+            margin: 0;
+            padding: 25px 25px 15px 25px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+            background: linear-gradient(135deg, rgba(28, 43, 69, 0.98) 0%, rgba(15, 23, 42, 0.98) 100%);
+            border-bottom: 1px solid rgba(230, 201, 137, 0.1);
+        }
+
+        .price {
+            color: #f5f5f5;
+            font-size: 1.2em;
+            font-weight: 500;
+            margin: 0 25px 20px 25px;
+            padding: 8px 15px;
+            background: linear-gradient(135deg, rgba(201, 165, 92, 0.2) 0%, rgba(230, 201, 137, 0.2) 100%);
+            border-radius: 8px;
+            display: inline-block;
+            border: 1px solid rgba(230, 201, 137, 0.3);
+        }
+
+        .features-section,
+        .match-section {
+            margin: 20px 25px;
+            padding: 20px;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 12px;
+            border: 1px solid rgba(230, 201, 137, 0.1);
+        }
+
+        .car-details h5 {
+            color: #e6c989;
+            font-size: 1.1em;
+            margin: 0 0 15px 0;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .car-details ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .car-details li {
+            color: #f5f5f5;
+            margin: 10px 0;
+            padding-left: 28px;
+            position: relative;
+            line-height: 1.5;
+            font-size: 0.95em;
+        }
+
+        .car-details li:before {
+            content: '•';
+            color: #c9a55c;
+            position: absolute;
+            left: 10px;
+            font-size: 1.2em;
+        }
+
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 25px;
+        }
+
+        .pros,
+        .cons {
+            padding: 20px;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 12px;
+            border: 1px solid rgba(230, 201, 137, 0.1);
+        }
+
+        .pros li:before {
+            content: '✓';
+            color: #4CAF50;
+            font-size: 1em;
+        }
+
+        .cons li:before {
+            content: '!';
+            color: #FF5722;
+            font-size: 1em;
+        }
+
+        @media (max-width: 768px) {
+            .recommendations-container {
+                padding: 0 15px;
+            }
+
+            .car-image {
+                height: 200px;
+            }
+
+            .car-details {
+                padding: 20px;
+            }
+
+            .car-details h4 {
+                font-size: 1.3em;
+            }
+
+            .price {
+                font-size: 1.1em;
+            }
+
+            .pros-cons {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .features-section,
+            .match-section,
+            .pros,
+            .cons {
+                padding: 15px;
+            }
+        }
+
+        /* Add shimmer effect to car cards */
+        .car-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg,
+                    transparent,
+                    rgba(230, 201, 137, 0.1),
+                    transparent);
+            transition: 0.5s;
+        }
+
+        .car-card:hover::before {
+            left: 100%;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+
+            100% {
+                background-position: 200% 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Add Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <button id="new-chat-btn" class="new-chat-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 5V19M5 12H19" stroke="#c9a55c" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    New Chat
+                </button>
+            </div>
+            <div class="chat-history">
+                <h3>Chat History</h3>
+                <div id="chat-list" class="chat-list">
+                    <!-- Chat history items will be added here dynamically -->
+                </div>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="luxury-header">
+                <button id="menu-toggle" class="menu-toggle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 12H21M3 6H21M3 18H21" stroke="#c9a55c" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </button>
+                <h1>CARSS</h1>
+            </div>
+            <div class="chat-container" id="chat-container">
+                <div class="message bot-message">
+                    Namaste! I'm CARSS - your automotive consultant for the Indian car market. I can help you find the
+                    perfect car by understanding your needs, budget, and preferences. I have detailed knowledge of all
+                    cars available in India, their features, and current prices.
+
+                    Let me guide you through a few simple questions to find your ideal vehicle.
+                </div>
+                <div class="typing-indicator" id="typing-indicator">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <div class="input-area">
+                <input type="text" id="user-input" placeholder="Type your message here..." autocomplete="off">
+                <button id="send-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 2L11 13" stroke="#0f1729" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="#0f1729" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./script.js"></script>
+</body>
+
+</html>
